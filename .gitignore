@@ -1,0 +1,14 @@
+# Office temporary files
+~$*
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Private / project-sensitive material
+private/
+confidential/
+client-data/
+*.kdbx
+*.pem
+*.key
+.env
