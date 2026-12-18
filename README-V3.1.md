@@ -53,4 +53,6 @@ To use an existing Chrome or Chromium installation, set `BROWSER_PATH` to its ex
 
 ## Accuracy
 
+The visual refresh uses cropped artwork from the supplied design reference. The images are decorative illustrations and do not depict verified project sites or outcomes.
+
 The portfolio describes work domains and distinguishes practical involvement from analytical studies. It omits unverified credentials, employment dates, delivery metrics, client identities, site coordinates, confidential drawings and supplier quotations.

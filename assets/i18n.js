@@ -599,5 +599,10 @@ const portfolioWords = {
     "en": "Moses Liu’s engineering portfolio covers renewable energy, field surveying, EPC cost analysis and applied AI.",
     "zh": "Moses Liu 的工程作品集涵盖可再生能源、现场测量、EPC 成本分析与应用 AI。",
     "fa": "نمونه‌کار مهندسی موسس لیو شامل انرژی تجدیدپذیر، نقشه‌برداری میدانی، تحلیل هزینه EPC و هوش مصنوعی کاربردی است."
+  },
+  "scroll": {
+    "en": "Scroll to explore",
+    "zh": "向下浏览",
+    "fa": "برای مشاهده بیشتر پیمایش کنید"
   }
 };

@@ -127,6 +127,7 @@ w('costControl','Freight, customs, taxes, insurance, exchange rates and supplier
 w('costScope','This is analytical model development and project-planning study. It does not represent a final tender price or certified project budget.','本案例为分析模型开发与项目规划研究，不代表最终投标价或认证项目预算。','این مورد توسعه مدل تحلیلی و مطالعه برنامه‌ریزی پروژه است. قیمت نهایی مناقصه یا بودجه تأییدشده پروژه محسوب نمی‌شود.')
 w('costNote','Capacity, storage configuration, voltage and logistics scenarios remain study assumptions unless formally verified. Supplier prices and confidential commercial information are excluded.','容量、储能配置、电压与物流情景均为研究假设，除非经过正式核实。不公开供应商价格及保密商业信息。','ظرفیت، پیکربندی ذخیره‌سازی، ولتاژ و سناریوهای لجستیکی تا زمان تأیید رسمی فرض‌های مطالعه هستند. قیمت تأمین‌کنندگان و اطلاعات تجاری محرمانه درج نمی‌شوند.')
 w('description','Moses Liu’s engineering portfolio covers renewable energy, field surveying, EPC cost analysis and applied AI.','Moses Liu 的工程作品集涵盖可再生能源、现场测量、EPC 成本分析与应用 AI。','نمونه‌کار مهندسی موسس لیو شامل انرژی تجدیدپذیر، نقشه‌برداری میدانی، تحلیل هزینه EPC و هوش مصنوعی کاربردی است.')
+w('scroll','Scroll to explore','向下浏览','برای مشاهده بیشتر پیمایش کنید')
 
 import re
 technical = re.compile(r'(?<![A-Za-z0-9])(?:RTK|GIS|EPC|BOMs?|PV|AI|KML|GitHub|[0-9]+)(?![A-Za-z0-9])')
@@ -144,18 +145,19 @@ def link(path, key, cls=''):
 def items(keys):
     return '<ul>' + ''.join(t(k,'li') for k in keys.split()) + '</ul>'
 def hero(label, title, desc, tag=None):
-    return '<section class="pagehero"><div class="wrap">' + t(label,'div','eyebrow') + (t(tag,'span','tag') if tag else '') + t(title,'h1') + t(desc,'p') + '</div></section>'
+    art = {'rtkCase':'survey', 'epcTitle':'epc', 'costTitle':'cost'}.get(title, 'architecture')
+    return '<section class="pagehero"><div class="wrap">' + t(label,'div','eyebrow') + (t(tag,'span','tag') if tag else '') + t(title,'h1') + t(desc,'p') + f'</div><div class="page-art" aria-hidden="true"><img src="assets/reference-{art}.webp" alt=""></div></section>'
 def casecard(key, title, desc, tag, n):
-    return f'<a class="case" href="case-{key}.html"><bdi class="case-no" dir="ltr">0{n}</bdi>' + t(title,'h3') + t(desc,'p') + t(tag,'span','tag') + '</a>'
+    art = {'rtk':'survey', 'epc':'epc', 'cost':'cost'}[key]
+    return f'<a class="case" href="case-{key}.html"><div class="case-copy"><bdi class="case-no" dir="ltr">0{n}</bdi>' + t(title,'h3') + t(desc,'p') + t(tag,'span','tag') + f'</div><div class="case-art" aria-hidden="true"><img src="assets/reference-{art}.webp" alt=""></div></a>'
 cards_home = ''.join(casecard(*row) for row in [
     ('rtk','rtkCase','rtkSummary','rtkTag',1),('epc','epcTitle','epcSummary','epcTag',2),('cost','costTitle','costSummary','costTag',3)])
 cards_project = ''.join(casecard(*row) for row in [
     ('rtk','rtkCase','projectRtk','practiceTag',1),('epc','epcTitle','epcProject','epcProjectTag',2),('cost','costTitle','costProject','costProjectTag',3)])
-home = '''<section class="hero"><div class="wrap hero-grid"><div>''' + t('independent','div','eyebrow') + t('hero','h1') + t('intro','p') + '<div class="actions">' + link('projects.html','explore','btn') + link('profile.html','professional','btn ghost') + '''</div></div>
-<div class="art" aria-hidden="true"><div class="orb"></div><div class="platform"><i class="slab s1"></i><i class="slab s2"></i><i class="slab s3"></i><i class="slab s4"></i><i class="slab s5"></i></div></div></div><div class="wrap hero-foot">''' + t('discipline') + t('practice') + '</div></section>'
-home += '<section class="section statement"><div class="wrap statement-grid"><div>' + t('perspective','div','eyebrow') + t('perspectiveText','p') + '</div><div>' + t('statement','h2') + t('quote','div','quote') + '</div></div><div class="wrap stats">' + ''.join(f'<div class="stat"><strong><bdi dir="ltr">0{i}</bdi></strong>{t(k)}</div>' for i,k in enumerate(['renewable','field','costAI'],1)) + '</div></section>'
-home += '<section class="section"><div class="wrap cap-grid"><div>' + t('capLabel','div','eyebrow') + t('capTitle','h2') + t('capIntro','p','intro') + ''.join('<div class="cap-item">' + t(a,'h3') + t(b,'p') + '</div>' for a,b in [('epcTitle','epcCap'),('rtkTitle','rtkCap'),('costTitle','costCap'),('aiTitle','aiCap')]) + '</div><div class="visuals">' + ''.join('<div class="visual">'+t(k)+'</div>' for k in ['visual1','visual2','visual3']) + '</div></div></section>'
-home += '<section class="section"><div class="wrap"><div class="section-head"><div>' + t('workLabel','div','eyebrow') + t('workTitle','h2') + '</div>' + t('workIntro','p','intro') + '</div><div class="cases">' + cards_home + '</div></div></section>'
+home = '<section class="hero"><div class="wrap hero-heading">' + t('independent','div','eyebrow') + t('hero','h1') + '</div><div class="hero-art" aria-hidden="true"><img src="assets/reference-architecture.webp" alt="" width="752" height="277"></div><div class="wrap hero-bottom"><div>' + t('intro','p') + '<div class="actions">' + link('projects.html','explore','btn') + link('profile.html','professional','btn ghost') + '</div></div>' + link('#perspective','scroll','scroll-link') + '</div></section>'
+home += '<section id="perspective" class="section statement"><div class="wrap statement-grid"><div>' + t('perspective','div','eyebrow') + t('perspectiveText','p') + '</div><div>' + t('statement','h2') + t('quote','div','quote') + '</div></div><div class="wrap stats">' + ''.join(f'<div class="stat"><strong><bdi dir="ltr">0{i}</bdi></strong>{t(k)}</div>' for i,k in enumerate(['renewable','field','costAI'],1)) + '</div></section>'
+home += '<section class="section capabilities"><div class="wrap">' + t('capLabel','div','eyebrow') + t('capTitle','h2') + t('capIntro','p','intro') + '<div class="cap-grid">' + ''.join('<div class="cap-item">' + t(a,'h3') + t(b,'p') + '</div>' for a,b in [('epcTitle','epcCap'),('rtkTitle','rtkCap'),('costTitle','costCap'),('aiTitle','aiCap')]) + '</div></div></section>'
+home += '<section class="section featured"><div class="wrap"><div class="section-head"><div>' + t('workLabel','div','eyebrow') + t('workTitle','h2') + '</div>' + t('workIntro','p','intro') + '</div><div class="cases">' + cards_home + '</div></div></section>'
 home += '<section class="section principles"><div class="wrap">' + t('principles','div','eyebrow') + t('principleTitle','h2') + '<div class="principle-grid">' + ''.join('<div class="principle">' + t(f'p{i}','span','eyebrow') + t(f'p{i}Title','h3') + t(f'p{i}Text','p') + '</div>' for i in range(1,5)) + '</div></div></section>'
 home += '<section class="cta"><div class="wrap">' + t('contactLabel','div','eyebrow') + t('cta','h2') + t('ctaText','p') + link('mailto:webberoo@gmail.com','start','btn') + '</div></section>'
 projects = hero('projectLabel','projectTitle','projectIntro') + '<section class="section"><div class="wrap cases">' + cards_project + '</div></section>'
@@ -188,9 +190,9 @@ for filename, (title, body, desc) in pages.items():
   <meta property="og:url" content="{url}">
   <link rel="canonical" href="{url}">
   <link rel="icon" href="assets/favicon.svg">
-  <link rel="stylesheet" href="assets/site.css?v=3.1.1">
-  <script defer src="assets/i18n.js?v=3.1.1"></script>
-  <script defer src="assets/site.js?v=3.1.1"></script>
+  <link rel="stylesheet" href="assets/site.css?v=3.2">
+  <script defer src="assets/i18n.js?v=3.2"></script>
+  <script defer src="assets/site.js?v=3.2"></script>
 </head>'''
     header = '<body>' + link('#main','skip','skip') + '<header class="topbar"><div class="wrap nav"><a class="brand" href="index.html">' + t('brand') + '</a><nav class="navlinks" data-i18n-label="nav" aria-label="Main navigation">' + link('index.html','home') + link('projects.html','projects') + link('profile.html','profile') + link('mailto:webberoo@gmail.com','contact','contact') + '</nav><label class="language">' + t('language','span','sr-only') + '''<select id="language"><option value="en" lang="en">English</option><option value="zh" lang="zh-Hans">简体中文</option><option value="fa" lang="fa">فارسی</option></select></label></div></header>'''
     footer = '<footer class="footer"><div class="wrap foot"><div>' + t('brand','b') + t('discipline','div') + '</div><div class="footlinks">' + link('projects.html','projects') + link('profile.html','profile') + '<a href="mailto:webberoo@gmail.com"><bdi dir="ltr">webberoo@gmail.com</bdi></a><a href="https://github.com/webberoo-prog/moses-ai-engineering-lab"><bdi dir="ltr">GitHub</bdi></a></div><div>© <bdi dir="ltr">2026</bdi> ' + t('brand') + '</div></div></footer></body></html>'

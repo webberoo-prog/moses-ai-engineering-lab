@@ -35,6 +35,7 @@ for (const width of [320, 375, 1440]) {
           }
           return {
             missing, untranslated, unkeyed,
+            brokenImages: [...document.images].filter(img => img.complete && !img.naturalWidth).map(img => img.src),
             overflow: document.documentElement.scrollWidth > innerWidth,
             links: [...document.querySelectorAll('a[href]')].map(a => a.getAttribute('href')),
             canonical: document.querySelector('link[rel=canonical]')?.href,
@@ -44,6 +45,7 @@ for (const width of [320, 375, 1440]) {
         expect(result.missing).toEqual([]);
         expect(result.untranslated).toEqual([]);
         expect(result.unkeyed).toEqual([]);
+        expect(result.brokenImages).toEqual([]);
         expect(result.overflow).toBe(false);
         expect(result.canonical).toContain('webberoo-prog.github.io/moses-ai-engineering-lab/');
         expect(result.description).toBeTruthy();
