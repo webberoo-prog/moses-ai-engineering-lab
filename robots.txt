@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://webberoo-prog.github.io/moses-ai-engineering-lab/sitemap.xml
