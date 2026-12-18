@@ -188,9 +188,9 @@ for filename, (title, body, desc) in pages.items():
   <meta property="og:url" content="{url}">
   <link rel="canonical" href="{url}">
   <link rel="icon" href="assets/favicon.svg">
-  <link rel="stylesheet" href="assets/site.css">
-  <script defer src="assets/i18n.js"></script>
-  <script defer src="assets/site.js"></script>
+  <link rel="stylesheet" href="assets/site.css?v=3.1.1">
+  <script defer src="assets/i18n.js?v=3.1.1"></script>
+  <script defer src="assets/site.js?v=3.1.1"></script>
 </head>'''
     header = '<body>' + link('#main','skip','skip') + '<header class="topbar"><div class="wrap nav"><a class="brand" href="index.html">' + t('brand') + '</a><nav class="navlinks" data-i18n-label="nav" aria-label="Main navigation">' + link('index.html','home') + link('projects.html','projects') + link('profile.html','profile') + link('mailto:webberoo@gmail.com','contact','contact') + '</nav><label class="language">' + t('language','span','sr-only') + '''<select id="language"><option value="en" lang="en">English</option><option value="zh" lang="zh-Hans">简体中文</option><option value="fa" lang="fa">فارسی</option></select></label></div></header>'''
     footer = '<footer class="footer"><div class="wrap foot"><div>' + t('brand','b') + t('discipline','div') + '</div><div class="footlinks">' + link('projects.html','projects') + link('profile.html','profile') + '<a href="mailto:webberoo@gmail.com"><bdi dir="ltr">webberoo@gmail.com</bdi></a><a href="https://github.com/webberoo-prog/moses-ai-engineering-lab"><bdi dir="ltr">GitHub</bdi></a></div><div>© <bdi dir="ltr">2026</bdi> ' + t('brand') + '</div></div></footer></body></html>'
