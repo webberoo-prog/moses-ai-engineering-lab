@@ -12,3 +12,8 @@ client-data/
 *.pem
 *.key
 .env
+
+node_modules/
+playwright-report/
+test-results/
+__pycache__/
